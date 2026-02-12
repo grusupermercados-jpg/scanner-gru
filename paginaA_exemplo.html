@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Página A (exemplo de retorno)</title>
+  <style>
+    body{ font-family: Arial, sans-serif; padding:16px; }
+    input{ width:100%; max-width:520px; padding:12px; font-size:18px; }
+    button{ padding:12px 16px; font-size:16px; margin-top:10px; cursor:pointer; }
+    .small{ color:#555; font-size:13px; max-width:520px; line-height:1.4; }
+  </style>
+</head>
+<body>
+  <h2>Página A (chama o scanner e recebe o código)</h2>
+
+  <button id="btnAbrir">Abrir scanner</button>
+
+  <p class="small">
+    Quando voltar, o código vem na URL como <b>?codigo=...</b> e também é colocado no campo abaixo.
+  </p>
+
+  <label for="codigo"><b>Código:</b></label><br>
+  <input id="codigo" placeholder="Vai preencher automaticamente" />
+
+  <script>
+    const input = document.getElementById('codigo');
+
+    // Lê o parâmetro ?codigo=
+    const url = new URL(window.location.href);
+    const codigo = url.searchParams.get('codigo') || '';
+    if(codigo) input.value = codigo;
+
+    document.getElementById('btnAbrir').addEventListener('click', () => {
+      // Usa a URL da própria página como retorno
+      const returnUrl = window.location.href.split('#')[0];
+      const scannerUrl = 'scanner_retorno.html?return=' + encodeURIComponent(returnUrl) + '&param=codigo&auto=1';
+      window.location.href = scannerUrl;
+    });
+  </script>
+</body>
+</html>
